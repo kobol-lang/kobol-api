@@ -10,6 +10,7 @@ Thumbs.db
 .env
 .env.*
 *.pem
+!kobol-api-security/src/test/resources/certs/*.pem
 *.key
 *.p12
 *.pfx

@@ -1,4 +1,14 @@
+<p align="center">
+  <a href="https://kobol-lang.org/">
+    <img src="https://raw.githubusercontent.com/kobol-lang/kobol/main/assets/logo.svg" alt="Kobol logo" width="96">
+    <br>
+    <img src="https://raw.githubusercontent.com/kobol-lang/kobol/main/assets/wordmark.svg" alt="Kobol" width="240">
+  </a>
+</p>
+
 # kobol-api
+
+**Official Kobol capability** — part of the [Kobol language](https://github.com/kobol-lang/kobol) and the [Kobol project](https://kobol-lang.org/).
 
 Vendor-neutral API capability modules for Kobol.
 
@@ -33,5 +43,8 @@ adapter construction.
 
 ## Maven Central
 
+Version `0.1.7` is published on Maven Central.
+A published coordinate is
+`org.kobol-lang.api:kobol-api-security:0.1.7`.
 Release tags publish through `.github/workflows/publish-central.yml`.
 Tag version must match `kobolVersion` in `gradle.properties`.

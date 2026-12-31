@@ -38,11 +38,19 @@ public final class ScopeGuard {
      */
     public static void requireAny(SecurityPrincipal principal, String... accepted) {
         Guards.nonNull(principal, "Principal");
-        List<String> candidates = checkedScopes(accepted);
-        if (!principal.hasAnyScope(candidates.toArray(new String[0]))) {
+        Guards.nonNull(accepted, "Scopes");
+        if (accepted.length == 0) {
+            throw new IllegalArgumentException("At least one scope is required");
+        }
+        boolean matched = false;
+        for (String scope : accepted) {
+            String required = Guards.text(scope, "Scope");
+            matched |= principal.hasScope(required);
+        }
+        if (!matched) {
             throw insufficient(
                 principal,
-                "missing any accepted scope: " + String.join(", ", candidates)
+                "missing any accepted scope: " + String.join(", ", accepted)
             );
         }
     }

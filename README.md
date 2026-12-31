@@ -10,6 +10,21 @@ Vendor-neutral API capability modules for Kobol.
 Both modules publish under `org.kobol-lang.api` and keep vendor types behind
 their public contracts. CI runs each module on Java 8, Java 17, and Java 21.
 
+## Kobol surface
+
+Business code uses native terms instead of repeated Java `CALL`:
+
+```kobol
+AUTHENTICATE TOKEN access-token USING validator GIVING principal
+REQUIRE SCOPE "orders:write" USING principal
+CHECK CORS request USING cors-policy GIVING cors-decision
+GENERATE OPENAPI FROM metadata WITH catalog USING generator GIVING document
+```
+
+The compiler lowers these forms to `TokenValidator`, `ScopeGuard`, `CorsPolicy`,
+and `OpenApiGenerator`. JVM interop remains available for custom APIs and
+adapter construction.
+
 ## Build
 
 ```powershell
